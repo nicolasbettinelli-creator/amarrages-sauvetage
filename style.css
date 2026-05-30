@@ -1,0 +1,546 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5f8;
+    color: #102030;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Connexion */
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-box h1 {
+    color: #003b5c;
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    color: #666;
+}
+
+input,
+select {
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    max-height: 56px;
+    padding: 0 16px;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+}
+
+button {
+    padding: 12px 16px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #0077b6;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.login-box button {
+    width: 100%;
+    height: 56px;
+    margin-top: 12px;
+}
+
+.error {
+    color: #b00000;
+    font-weight: bold;
+}
+
+/* En-tête */
+header {
+    background: #003b5c;
+    color: white;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+#logoutBtn {
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+/* Recherche */
+.search-box {
+    display: grid;
+    grid-template-columns: 1fr 220px 150px 160px;
+    gap: 8px;
+    padding: 8px 12px;
+    background: white;
+    align-items: center;
+}
+
+/* Boutons favoris */
+.favoris-ports {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+    background: white;
+}
+
+.favori-port,
+.favoris-ports button {
+    background: #f59e0b;
+    color: white;
+    font-size: 14px;
+    padding: 8px 12px;
+    min-height: 42px;
+    height: 42px;
+    white-space: nowrap;
+}
+
+.favori-port:hover,
+.favoris-ports button:hover {
+    background: #d97706;
+}
+
+/* Champ port */
+#portInput {
+    grid-column: 1 / 2;
+}
+
+/* Champ numéro de place */
+.autocomplete-container {
+    grid-column: 2 / 3;
+    position: relative;
+}
+
+/* Champ vitesse */
+#vitesseInput {
+    grid-column: 3 / 4;
+}
+
+/* Suggestions */
+#suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 9999;
+    display: none;
+    border-radius: 0 0 10px 10px;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.suggestion-item:hover {
+    background: #eef5f8;
+}
+
+/* Bouton rechercher */
+#searchBtn {
+    grid-column: 4 / 5;
+    height: 56px;
+    min-height: 56px;
+    background: #0077b6;
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+/* Boutons actions */
+#gpsBtn,
+#interventionBtn,
+#appelBtn {
+    height: 54px;
+    min-height: 54px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+#gpsBtn {
+    grid-column: 1 / 2;
+    background: #16a34a;
+}
+
+#interventionBtn {
+    grid-column: 2 / 4;
+    background: #dc2626;
+}
+
+#interventionBtn:hover {
+    background: #b91c1c;
+}
+
+#appelBtn {
+    grid-column: 4 / 5;
+    background: #16a34a;
+    min-width: 160px;
+}
+
+/* Résultats / informations */
+.result-box {
+    margin: 0 12px 8px;
+    padding: 6px 10px;
+    background: white;
+    border-left: 5px solid #0077b6;
+    border-radius: 10px;
+    line-height: 1.18;
+    font-size: 14px;
+
+    column-count: 3;
+    column-gap: 10px;
+
+    max-height: 105px;
+    overflow-y: auto;
+}
+
+/* Choix quand plusieurs résultats */
+.result-choice {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    background: #003b5c;
+    text-align: left;
+}
+
+/* Carte */
+#map {
+    width: 100%;
+    height: calc(100vh - 180px);
+}
+
+/* Effet radar sur la place trouvée */
+.radar-marker {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    background: rgba(220, 38, 38, 0.95);
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(220, 38, 38, 0.7);
+    animation: radarPulse 1.4s infinite;
+}
+
+.radar-marker::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(220, 38, 38, 0.6);
+    border-radius: 50%;
+    animation: radarRing 1.4s infinite;
+}
+
+@keyframes radarPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.8);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(220, 38, 38, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    }
+}
+
+@keyframes radarRing {
+    0% {
+        width: 26px;
+        height: 26px;
+        opacity: 0.9;
+    }
+
+    100% {
+        width: 70px;
+        height: 70px;
+        opacity: 0;
+    }
+}
+
+/* Mode intervention / appel */
+.intervention-screen {
+    position: fixed;
+    inset: 0;
+    background: #06162f;
+    color: white;
+    z-index: 9999;
+
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.intervention-screen h1 {
+    font-size: 2.2rem;
+    margin: 0 0 12px;
+}
+
+.intervention-screen .info {
+    font-size: 1.45rem;
+    margin: 6px 0;
+}
+
+.intervention-screen .big {
+    font-size: 2.8rem;
+    font-weight: bold;
+    line-height: 1.05;
+}
+
+#interventionContent {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Layout intervention compact */
+.intervention-layout {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.intervention-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 14px;
+}
+
+.intervention-main {
+    text-align: left;
+}
+
+.intervention-nav {
+    text-align: center;
+}
+
+/* ETA important */
+.important-eta {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+/* Avertissement GPS */
+.gps-warning {
+    color: #facc15;
+    font-weight: bold;
+    border: 2px solid rgba(250, 204, 21, 0.7);
+    border-radius: 16px;
+    padding: 18px;
+    background: rgba(250, 204, 21, 0.08);
+}
+
+/* Boussole opérationnelle compacte */
+.compass-box {
+    margin: 8px auto 12px;
+    width: 130px;
+    height: 130px;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.6);
+    background: radial-gradient(circle, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+}
+
+.compass-label {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.compass-n {
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-s {
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-e {
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-w {
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 52px;
+    background: #22c55e;
+    border-radius: 999px;
+    transform-origin: center bottom;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+}
+
+.compass-arrow::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 13px solid transparent;
+    border-right: 13px solid transparent;
+    border-bottom: 22px solid #22c55e;
+}
+
+.compass-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(255,255,255,0.8);
+}
+
+/* Boutons fermeture intervention / appel */
+#closeInterventionBtn,
+#fermerAppelBtn {
+    margin-top: 16px;
+    background: #dc2626;
+}
+
+#lancerDepuisAppelBtn {
+    background: #dc2626;
+}
+
+/* Appel reçu */
+.appel-box {
+    width: 90%;
+    max-width: 500px;
+    display: grid;
+    gap: 12px;
+}
+
+/* Mobile / tablette */
+@media (max-width: 900px) {
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .favoris-ports,
+    #portInput,
+    .autocomplete-container,
+    #vitesseInput,
+    #searchBtn,
+    #gpsBtn,
+    #interventionBtn,
+    #appelBtn {
+        grid-column: 1 / -1;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .result-box {
+        column-count: 1;
+        max-height: 130px;
+        font-size: 15px;
+    }
+
+    #map {
+        height: 500px;
+    }
+
+    .intervention-screen {
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+
+    .intervention-screen h1 {
+        font-size: 1.8rem;
+        margin-top: 8px;
+    }
+
+    .intervention-screen .big {
+        font-size: 2rem;
+    }
+
+    .intervention-screen .info {
+        font-size: 1.2rem;
+    }
+
+    .intervention-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .intervention-main {
+        text-align: center;
+    }
+
+    .compass-box {
+        width: 110px;
+        height: 110px;
+    }
+}

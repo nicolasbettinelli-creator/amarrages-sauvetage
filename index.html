@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amarrages Sauvetage</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- ÉCRAN DE CONNEXION -->
+    <div id="loginScreen" class="login-screen">
+
+        <div class="login-box">
+
+            <h1>🚤 Amarrages Sauvetage</h1>
+
+            <p>Accès réservé aux sauveteurs</p>
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Mot de passe"
+            >
+
+            <button id="loginBtn">
+                Entrer
+            </button>
+
+            <p id="loginError" class="error"></p>
+
+        </div>
+
+    </div>
+
+    <!-- APPLICATION -->
+    <div id="appScreen" class="app-screen hidden">
+
+        <header>
+
+            <h1>🚤 Amarrages Sauvetage</h1>
+
+            <button id="logoutBtn">
+                Sortir
+            </button>
+
+        </header>
+
+        <section class="search-box">
+
+            <!-- BOUTONS FAVORIS -->
+            <div class="favoris-ports">
+
+                <button class="favori-port" onclick="choisirPortFavori('Port Gitana')">
+                    ⭐ Gitana
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port-Choiseul')">
+                    ⭐ Choiseul
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Bellevue')">
+                    ⭐ Bellevue
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Hermance')">
+                    ⭐ Hermance
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port des Eaux-Vives')">
+                    ⭐ Eaux-Vives
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port Wilson')">
+                    ⭐ Wilson
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port Tour Carrée')">
+                    ⭐ Tour Carrée
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port de Versoix')">
+                    ⭐ Versoix
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port de Bellerive')">
+                    ⭐ Bellerive
+                </button>
+
+                <button class="favori-port" onclick="choisirPortFavori('Port des Pâquis')">
+                    ⭐ Pâquis
+                </button>
+
+            </div>
+
+            <!-- SÉLECTION DU PORT -->
+            <select id="portInput">
+                <option value="">
+                    -- Sélectionner un port --
+                </option>
+            </select>
+
+            <!-- NUMÉRO DE PLACE + SUGGESTIONS -->
+            <div class="autocomplete-container">
+
+                <input
+                    type="text"
+                    id="placeInput"
+                    placeholder="Numéro de place"
+                    autocomplete="off"
+                >
+
+                <div id="suggestions"></div>
+
+            </div>
+
+            <!-- VITESSE DU BATEAU -->
+            <input
+                type="number"
+                id="vitesseInput"
+                placeholder="Vitesse km/h"
+                value="50"
+                min="1"
+                max="120"
+            >
+
+            <!-- RECHERCHE -->
+            <button id="searchBtn">
+                Rechercher
+            </button>
+
+            <!-- ACTIONS -->
+            <button id="gpsBtn">
+                📍 Ma position
+            </button>
+
+            <button id="interventionBtn">
+                🚨 Intervention
+            </button>
+
+            <button id="appelBtn">
+                📞 Appel reçu
+            </button>
+
+        </section>
+
+        <section id="resultBox" class="result-box">
+            Chargement des données...
+        </section>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- ÉCRAN APPEL REÇU -->
+    <div id="appelScreen" class="intervention-screen">
+
+        <h1>📞 APPEL REÇU</h1>
+
+        <div class="appel-box">
+
+            <input
+                type="text"
+                id="appelNom"
+                placeholder="Nom"
+            >
+
+            <input
+                type="text"
+                id="appelTelephone"
+                placeholder="Téléphone"
+            >
+
+            <select id="appelNature">
+
+                <option>Panne moteur</option>
+                <option>Batterie</option>
+                <option>Remorquage</option>
+                <option>Voie d'eau</option>
+                <option>Personne à l'eau</option>
+                <option>Autre</option>
+
+            </select>
+
+            <button id="lancerDepuisAppelBtn">
+                🚨 Lancer intervention
+            </button>
+
+            <button id="fermerAppelBtn">
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ÉCRAN INTERVENTION -->
+    <div id="interventionScreen" class="intervention-screen">
+
+        <h1>🚨 INTERVENTION</h1>
+
+        <div id="interventionContent"></div>
+
+        <button id="closeInterventionBtn">
+            Fermer
+        </button>
+
+    </div>
+
+    <!-- LEAFLET -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
